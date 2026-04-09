@@ -1,0 +1,215 @@
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+/* Fonts */
+body {
+font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Shawnee MTD  Theme */
+.page {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 16px;
+background: linear-gradient(135deg, #2f5d2f, #6b8e23, #c9a227);
+}
+
+/* Main form */
+.form-card {
+width: 100%;
+max-width: 1000px;
+background-color: #fdfcf5;
+padding: 20px;
+border-radius: 16px;
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+border: 1px solid #d4c46a;
+}
+
+.form-card h1 {
+font-size: 1.7rem;
+color: #2f5d2f;
+margin-bottom: 6px;
+text-align: center; }
+
+.subtitle {
+text-align: center;
+color: #556b2f;
+margin-bottom: 16px;
+font-size: 0.95rem; }
+
+.ride-form {
+display: flex;
+flex-direction: column;
+gap: 14px; }
+
+/* Breaking things up so the form looks cleaner */
+.form-section {
+background-color: #f7f4e3;
+padding: 16px;
+border-radius: 12px;
+border: 1px solid #d4c46a;
+}
+
+.pickup-section {
+padding-bottom: 12px;
+}
+
+.form-section h2 {
+margin-bottom: 12px;
+color: #3e6b2f;
+font-size: 1.05rem;
+}
+
+.form-row {
+display: flex;
+gap: 14px;
+margin-bottom: 12px;
+flex-wrap: wrap;
+}
+
+.form-group {
+flex: 1;
+display: flex;
+flex-direction: column;
+min-width: 140px;
+}
+
+.full-width {
+width: 100%;
+}
+
+/* Phone number box*/
+.phone-group {
+max-width: 180px;
+}
+
+.zip-group {
+max-width: 110px;
+}
+
+/* Keeping state dropdown same size as date/time */
+.state-group {
+max-width: 120px;
+}
+
+.date-group {
+max-width: 150px;
+}
+
+.time-group {
+max-width: 155px;
+}
+
+.form-group label {
+margin-bottom: 5px;
+font-weight: 600;
+color: #2f5d2f;
+font-size: 0.9rem;
+}
+
+/* Keeping inputs clean looking */
+.form-group input,
+.form-group select {
+height: 42px;
+padding: 8px 10px;
+font-size: 0.9rem;
+border: 1px solid #c8b95a;
+border-radius: 8px;
+outline: none;
+background-color: #ffffff;
+transition: all 0.2s ease;
+}
+
+/* Gives feedback when someone clicks a box */
+.form-group input:focus,
+.form-group select:focus {
+border-color: #6b8e23;
+box-shadow: 0 0 0 2px rgba(107, 142, 35, 0.2);
+}
+
+/* Makes the errors stand out */
+.error-text {
+margin-top: 4px;
+font-size: 0.78rem;
+color: #b91c1c;
+font-weight: 600;
+}
+
+.rider-options {
+margin-top: 2px;
+}
+
+.options-title {
+font-weight: 600;
+margin-bottom: 6px;
+display: block;
+color: #2f5d2f;
+font-size: 0.9rem;
+text-align: center;
+}
+
+/* Checkbox row */
+.checkbox-row {
+display: flex;
+gap: 18px;
+margin-bottom: 2px;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.checkbox-label {
+font-size: 0.85rem;
+color: #2f5d2f;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.checkbox-label input {
+width: 16px;
+height: 16px;
+accent-color: #6b8e23;
+}
+
+.submit-btn {
+height: 46px;
+border: none;
+border-radius: 10px;
+background: linear-gradient(135deg, #3e6b2f, #6b8e23);
+color: white;
+font-size: 0.95rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+/* Button hover */
+.submit-btn:hover {
+background: linear-gradient(135deg, #2f5d2f, #7a9f2e);
+box-shadow: 0 4px 12px rgba(201, 162, 39, 0.4);
+transform: translateY(-1px);
+}
+
+/* Making sure it adjusts with smaller screens */
+@media (max-width: 768px) {
+.form-card {
+padding: 16px;
+}
+
+.form-row {
+flex-direction: column;
+gap: 10px;
+}
+
+.phone-group,
+.zip-group,
+.date-group,
+.time-group {
+max-width: 100%;
+}
+}

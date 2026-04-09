@@ -1,0 +1,10 @@
+/* All formatting is in the App Css file */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, Helvetica, sans-serif;
+}
