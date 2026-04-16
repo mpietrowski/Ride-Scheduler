@@ -1,6 +1,36 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
+
 function App() {
+
+// Stores login data - Project 3 Addition
+const [loginData, setLoginData] = useState({
+username: "",
+password: ""
+});
+
+// Stores register data - Project 3 Addition
+const [registerData, setRegisterData] = useState({
+username: "",
+password: ""
+});
+
+// Tracks if the user is logged in - Project 3 Addition
+const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+// Shows login or register screen - Project 3 Addition
+const [showRegister, setShowRegister] = useState(false);
+
+// Shows change password screen - Project 3 Addition
+const [showChangePassword, setShowChangePassword] = useState(false);
+
+// Stores Password change data - Project 3 Addition
+const [passwordData, setPasswordData] = useState({
+currentPassword: "",
+newPassword: ""
+});
+
+// Stores the ride form data
 const [formData, setFormData] = useState({
 firstName: "",
 lastName: "",
@@ -20,6 +50,7 @@ destinationState: "",
 destinationZip: ""
 });
 
+// Stores validation errors for the form
 const [errors, setErrors] = useState({
 firstName: "",
 lastName: "",
@@ -49,6 +80,145 @@ const timeOptions = [
 const states = [
 "", "IL", "MO", "IN", "KY" ];
 
+// Checks local storage when the app loads - Project 3 Addition
+useEffect(() => {
+const savedToken = localStorage.getItem("token");
+
+if (savedToken) {
+setIsLoggedIn(true);
+}
+}, []);
+
+// Handles any login changes - Project 3 Addition
+function handleLoginChange(event) {
+const { name, value } = event.target;
+
+setLoginData({
+...loginData,
+[name]: value
+});
+}
+
+// Handles the register changes - Project 3 Addition
+function handleRegisterChange(event) {
+const { name, value } = event.target;
+
+setRegisterData({
+...registerData,
+[name]: value
+});
+}
+
+// Handles the password change  - Project 3 Addition
+function handlePasswordChange(event) {
+const { name, value } = event.target;
+
+setPasswordData({
+...passwordData,
+[name]: value
+});
+}
+
+// Creates a new account - Project 3 Addition
+function handleRegisterSubmit() {
+fetch("http://localhost:3000/register", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify(registerData)
+})
+.then((response) => response.json())
+.then((data) => {
+if (data.message === "User created successfully") {
+alert("User created Successfully");
+
+setRegisterData({
+username: "",
+password: ""
+});
+
+setShowRegister(false);
+} else {
+alert(data.message);
+}
+})
+.catch((error) => {
+console.error("Error creating user:", error);
+alert("Something went wrong while creating the user");
+});}
+
+// Logs the user in - Project 3 Addition
+function handleLoginSubmit() {
+fetch("http://localhost:3000/login", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify(loginData)
+})
+.then((response) => response.json())
+.then((data) => {
+if (data.token) {
+alert("Login successful");
+
+localStorage.setItem("token", data.token);
+setIsLoggedIn(true);
+
+setLoginData({
+username: "",
+password: ""
+});
+} else {
+alert(data.message);
+}
+})
+.catch((error) => {
+console.error("Error logging in:", error);
+alert("Something went wrong while logging in");
+});
+}
+
+// Changes the user password - Project 3 Addition
+function handleChangePasswordSubmit() {
+const token = localStorage.getItem("token");
+
+fetch("http://localhost:3000/change-password", {
+method: "PUT",
+headers: {
+"Content-Type": "application/json",
+"Authorization": `Bearer ${token}`
+},
+body: JSON.stringify(passwordData)
+})
+.then((response) => response.json())
+.then((data) => {
+if (data.message === "Password updated successfully") {
+alert("Password updated successfully");
+
+setPasswordData({
+currentPassword: "",
+newPassword: ""
+});
+
+setShowChangePassword(false);
+} else {
+alert(data.message);
+}
+})
+.catch((error) => {
+console.error("Error updating password:", error);
+alert("Something went wrong while updating your password");
+});
+}
+
+// Logs the user out - Project 3 Addition
+function handleLogout() {
+localStorage.removeItem("token");
+setIsLoggedIn(false);
+}
+
+// Formats the phone number while typing
 function formatPhoneNumber(value) {
 const digitsOnly = value.replace(/\D/g, "").slice(0, 10);
 
@@ -61,10 +231,11 @@ return `${digitsOnly.slice(0, 3)}-${digitsOnly.slice(3)}`; }
 
 return `${digitsOnly.slice(0, 3)}-${digitsOnly.slice(3, 6)}-${digitsOnly.slice(6, 10)}`; }
 
+// Handles all form input changes
 function handleChange(event) {
 const { name, value, type, checked } = event.target;
 
-// Checkboxes 
+// Checkboxes
 if (type === "checkbox") {
 setFormData({
 ...formData,
@@ -101,14 +272,17 @@ errorMessage = "Enter a 10 digit phone number"; }
 if (digitsOnly.length === 10) {
 errorMessage = ""; } }
 
+// Updates form data state
 setFormData({
 ...formData,
 [name]: newValue });
 
+// Updates error state
 setErrors({
 ...errors,
 [name]: errorMessage }); }
 
+// Handles form submission
 function handleSubmit(event) {
 event.preventDefault();
 
@@ -121,6 +295,7 @@ if (digitsOnlyPhone.length !== 10) {
 newErrors.phoneNumber = "Enter a 10 digit phone number"; }
 setErrors(newErrors);
 
+// Checks if there are any errors before submitting
 const hasErrors = Object.values(newErrors).some((error) => error !== "");
 if (hasErrors) { alert("Please fix the errors before submitting");
 return; }
@@ -132,6 +307,7 @@ headers: {
 "Content-Type": "application/json" },
 body: JSON.stringify(formData) })
 
+.then((response) => response.json()) // Fix - Project 3 Addition
 .then((data) => {
 console.log("Ride request saved:", data);
 alert("Ride request submitted successfully");
@@ -168,6 +344,163 @@ destinationZip: "" }); })
 .catch((error) => {
 console.error("Error saving ride request:", error);
 alert("Something went wrong while submitting the ride request"); }); }
+
+// Shows login screen first - Project 3 Addition
+if (!isLoggedIn) {
+return (
+<div className="page">
+<div className="form-card">
+<h1>Ride Scheduler Login</h1>
+<p className="subtitle">Please log in to continue.</p>
+
+{showRegister ? (
+<>
+<div className="form-section">
+<h2>Create Account</h2>
+
+<div className="form-group">
+<label htmlFor="registerUsername">Username</label>
+<input
+type="text"
+id="registerUsername"
+name="username"
+value={registerData.username}
+onChange={handleRegisterChange}
+placeholder="Create username" />
+</div>
+
+<div className="form-group">
+<label htmlFor="registerPassword">Password</label>
+<input
+type="password"
+id="registerPassword"
+name="password"
+value={registerData.password}
+onChange={handleRegisterChange}
+placeholder="Create password" />
+</div>
+
+{/* Keeps register buttons together - Project 3 Addition */}
+<div className="auth-buttons">
+<button
+type="button"
+className="submit-btn"
+onClick={handleRegisterSubmit} >
+Register
+</button>
+
+<button
+type="button"
+className="submit-btn"
+onClick={() => setShowRegister(false)} >
+Back To Login
+</button>
+</div>
+</div>
+</>
+) : (
+<>
+<div className="form-section">
+<h2>Login</h2>
+
+<div className="form-group">
+<label htmlFor="loginUsername">Username</label>
+<input
+type="text"
+id="loginUsername"
+name="username"
+value={loginData.username}
+onChange={handleLoginChange}
+placeholder="Enter username" />
+</div>
+
+<div className="form-group">
+<label htmlFor="loginPassword">Password</label>
+<input
+type="password"
+id="loginPassword"
+name="password"
+value={loginData.password}
+onChange={handleLoginChange}
+placeholder="Enter password" />
+</div>
+
+{/* Centers Login Button - Project 3 Addition */}
+<div className="auth-buttons">
+<button
+type="button"
+className="submit-btn"
+onClick={handleLoginSubmit} >
+Login
+</button>
+
+<button
+type="button"
+className="submit-btn"
+onClick={() => setShowRegister(true)} >
+Create Account
+</button>
+</div>
+</div>
+</>
+)}
+</div>
+</div>
+);
+}
+
+// Shows change password screen - Project 3 Addition
+if (showChangePassword) {
+return (
+<div className="page">
+<div className="form-card">
+<h1>Change Password</h1>
+<p className="subtitle">Enter your current password and your new password.</p>
+
+<div className="form-section">
+<div className="form-group">
+<label htmlFor="currentPassword">Current Password</label>
+<input
+type="password"
+id="currentPassword"
+name="currentPassword"
+value={passwordData.currentPassword}
+onChange={handlePasswordChange}
+placeholder="Enter current password" />
+</div>
+
+<div className="form-group">
+<label htmlFor="newPassword">New Password</label>
+<input
+type="password"
+id="newPassword"
+name="newPassword"
+value={passwordData.newPassword}
+onChange={handlePasswordChange}
+placeholder="Enter new password" />
+</div>
+
+{/* Centers Password button - Project 3 Addition */}
+<div className="auth-buttons">
+<button
+type="button"
+className="submit-btn"
+onClick={handleChangePasswordSubmit} >
+Update Password
+</button>
+
+<button
+type="button"
+className="submit-btn"
+onClick={() => setShowChangePassword(false)} >
+Back
+</button>
+</div>
+</div>
+</div>
+</div>
+);
+}
 
 return (
 <div className="page">
@@ -375,6 +708,23 @@ placeholder="Zip" />
 </div> </div> </div>
 
 <button type="submit" className="submit-btn">Submit Request</button>
+
+{/* Puts buttons under submit button - Project 3 Addition */}
+<div className="bottom-buttons">
+<button
+type="button"
+className="submit-btn"
+onClick={handleLogout} >
+Logout
+</button>
+
+<button
+type="button"
+className="submit-btn"
+onClick={() => setShowChangePassword(true)} >
+Change Password
+</button>
+</div>
 </form>
 </div> </div> ); }
 
