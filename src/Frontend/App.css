@@ -9,20 +9,20 @@ body {
 font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Shawnee MTD  Theme */
+/* Shawnee MTD Theme */
 .page {
 min-height: 100vh;
 display: flex;
 justify-content: center;
-align-items: center;
-padding: 16px;
+align-items: flex-start;
+padding: 24px 16px;
 background: linear-gradient(135deg, #2f5d2f, #6b8e23, #c9a227);
 }
 
 /* Main form */
 .form-card {
 width: 100%;
-max-width: 1000px;
+max-width: 1100px;
 background-color: #fdfcf5;
 padding: 20px;
 border-radius: 16px;
@@ -34,18 +34,22 @@ border: 1px solid #d4c46a;
 font-size: 1.7rem;
 color: #2f5d2f;
 margin-bottom: 6px;
-text-align: center; }
+text-align: center;
+}
 
 .subtitle {
 text-align: center;
 color: #556b2f;
 margin-bottom: 16px;
-font-size: 0.95rem; }
+font-size: 0.95rem;
+line-height: 1.4;
+}
 
 .ride-form {
 display: flex;
 flex-direction: column;
-gap: 14px; }
+gap: 14px;
+}
 
 /* Breaking things up so the form looks cleaner */
 .form-section {
@@ -53,6 +57,7 @@ background-color: #f7f4e3;
 padding: 16px;
 border-radius: 12px;
 border: 1px solid #d4c46a;
+margin-top: 14px;
 }
 
 .pickup-section {
@@ -83,7 +88,7 @@ min-width: 140px;
 width: 100%;
 }
 
-/* Phone number box*/
+/* Phone number box */
 .phone-group {
 max-width: 180px;
 }
@@ -92,7 +97,7 @@ max-width: 180px;
 max-width: 110px;
 }
 
-/* Keeping state dropdown same size as date/time */
+/* Keeping state dropdown same size as date and time */
 .state-group {
 max-width: 120px;
 }
@@ -114,8 +119,9 @@ font-size: 0.9rem;
 
 /* Keeping inputs clean looking */
 .form-group input,
-.form-group select {
-height: 42px;
+.form-group select,
+.form-group textarea {
+min-height: 42px;
 padding: 8px 10px;
 font-size: 0.9rem;
 border: 1px solid #c8b95a;
@@ -123,13 +129,20 @@ border-radius: 8px;
 outline: none;
 background-color: #ffffff;
 transition: all 0.2s ease;
+font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Gives feedback when someone clicks a box */
 .form-group input:focus,
-.form-group select:focus {
+.form-group select:focus,
+.form-group textarea:focus {
 border-color: #6b8e23;
 box-shadow: 0 0 0 2px rgba(107, 142, 35, 0.2);
+}
+
+.form-group textarea {
+resize: vertical;
+min-height: 90px;
 }
 
 /* Makes the errors stand out */
@@ -186,27 +199,28 @@ font-size: 0.95rem;
 font-weight: 700;
 cursor: pointer;
 transition: all 0.2s ease;
-/* Adds spacing between buttons - Project 3 Addition */
-margin-right: 10px;
 margin-top: 10px;
-/* Makes buttons same width - Project 3 Addition */
 min-width: 150px;
+padding: 0 14px;
 }
 
-/* Centers login and create account buttons - Project 3 Addition */
+/* Centers login and create account buttons */
 .auth-buttons {
 display: flex;
 justify-content: center;
 gap: 10px;
 margin-top: 10px;
+flex-wrap: wrap;
 }
 
-/* Centers logout and change password buttons - Project 3 Addition */
+/* Centers dashboard and bottom buttons */
 .bottom-buttons {
 display: flex;
 justify-content: center;
 gap: 10px;
 margin-top: 15px;
+margin-bottom: 10px;
+flex-wrap: wrap;
 }
 
 /* Button hover */
@@ -216,8 +230,99 @@ box-shadow: 0 4px 12px rgba(201, 162, 39, 0.4);
 transform: translateY(-1px);
 }
 
+/* Makes ride and notification cards cleaner */
+.form-section p {
+margin-bottom: 8px;
+color: #2f3b1f;
+line-height: 1.45;
+word-break: break-word;
+}
+
+.form-section strong {
+color: #2f5d2f;
+}
+
+/* Helps cards inside cards breathe a little */
+.form-section .form-section {
+margin-top: 12px;
+background-color: #fffdf4;
+}
+
+/* Keeps select filters clean */
+#adminFilter {
+max-width: 220px;
+}
+
+/* Makes messages stand out a little more */
+.status-pill {
+display: inline-block;
+padding: 6px 10px;
+border-radius: 999px;
+font-size: 0.8rem;
+font-weight: 700;
+background-color: #e7efd1;
+color: #2f5d2f;
+}
+
+/* Makes dashboard counts feel more organized */
+.dashboard-stats {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-top: 12px;
+}
+
+.stat-box {
+flex: 1;
+min-width: 180px;
+background-color: #fffdf4;
+border: 1px solid #d4c46a;
+border-radius: 10px;
+padding: 14px;
+text-align: center;
+}
+
+.stat-box h3 {
+font-size: 0.95rem;
+color: #3e6b2f;
+margin-bottom: 8px;
+}
+
+.stat-box p {
+font-size: 1.2rem;
+font-weight: 700;
+margin-bottom: 0;
+color: #2f5d2f;
+}
+
+/* Makes admin and rider cards look more like records */
+.record-card {
+background-color: #fffdf4;
+border: 1px solid #d4c46a;
+border-radius: 12px;
+padding: 14px;
+margin-top: 12px;
+}
+
+.record-card h3 {
+color: #2f5d2f;
+font-size: 1rem;
+margin-bottom: 10px;
+}
+
+/* Small helper class if you use inline labels later */
+.inline-note {
+font-size: 0.8rem;
+color: #556b2f;
+margin-top: 4px;
+}
+
 /* Making sure it adjusts with smaller screens */
 @media (max-width: 768px) {
+.page {
+padding: 16px 10px;
+}
+
 .form-card {
 padding: 16px;
 }
@@ -230,7 +335,19 @@ gap: 10px;
 .phone-group,
 .zip-group,
 .date-group,
-.time-group {
+.time-group,
+.state-group {
 max-width: 100%;
+}
+
+.submit-btn {
+width: 100%;
+min-width: 100%;
+}
+
+.auth-buttons,
+.bottom-buttons {
+flex-direction: column;
+align-items: stretch;
 }
 }
